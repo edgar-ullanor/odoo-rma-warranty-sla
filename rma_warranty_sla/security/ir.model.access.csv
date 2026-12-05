@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rma_sla_policy_technician,rma.sla.policy.technician,model_rma_sla_policy,group_rma_technician,1,0,0,0
+access_rma_sla_policy_manager,rma.sla.policy.manager,model_rma_sla_policy,group_rma_manager,1,1,1,1
+access_rma_warranty_technician,rma.warranty.technician,model_rma_warranty,group_rma_technician,1,1,1,0
+access_rma_warranty_manager,rma.warranty.manager,model_rma_warranty,group_rma_manager,1,1,1,1
+access_rma_ticket_technician,rma.ticket.technician,model_rma_ticket,group_rma_technician,1,1,1,0
+access_rma_ticket_manager,rma.ticket.manager,model_rma_ticket,group_rma_manager,1,1,1,1
