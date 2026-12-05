@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_rma_ticket" model="ir.actions.report">
+        <field name="name">RMA Reception / Delivery Receipt</field>
+        <field name="model">rma.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">rma_warranty_sla.report_rma_ticket</field>
+        <field name="report_file">rma_warranty_sla.report_rma_ticket</field>
+        <field name="print_report_name">'RMA_Receipt_%s' % (object.name.replace('/', '_'))</field>
+        <field name="binding_model_id" ref="model_rma_ticket"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_rma_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="mb-4">
+                            RMA Technical Support Receipt: <span t-field="o.name"/>
+                        </h2>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <strong>Customer:</strong> <span t-field="o.partner_id"/><br/>
+                                <strong>Product:</strong> <span t-field="o.product_id"/><br/>
+                                <strong>Serial Number:</strong> <span t-field="o.warranty_id.serial_number"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Status:</strong> <span t-field="o.state"/><br/>
+                                <strong>SLA Policy:</strong> <span t-field="o.sla_policy_id"/><br/>
+                                <strong>SLA Deadline:</strong> <span t-field="o.deadline_date"/><br/>
+                                <strong>Technician:</strong> <span t-field="o.technician_id"/>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4>Reported Issue</h4>
+                            <p t-field="o.reported_issue"/>
+                        </div>
+
+                        <div class="mb-5" t-if="o.diagnosis">
+                            <h4>Technical Diagnosis &amp; Resolution</h4>
+                            <p t-field="o.diagnosis"/>
+                        </div>
+
+                        <div class="row mt-5 pt-4">
+                            <div class="col-6 text-center">
+                                <p>____________________________________</p>
+                                <p><strong>Customer Signature</strong></p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>____________________________________</p>
+                                <p><strong>Technician Signature</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
