@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rma_sla_policy_list" model="ir.ui.view">
+        <field name="name">rma.sla.policy.list</field>
+        <field name="model">rma.sla.policy</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="priority"/>
+                <field name="response_hours"/>
+                <field name="resolution_hours"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_rma_sla_policy" model="ir.actions.act_window">
+        <field name="name">SLA Policies</field>
+        <field name="res_model">rma.sla.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rma_ticket_kanban" model="ir.ui.view">
+        <field name="name">rma.ticket.kanban</field>
+        <field name="model">rma.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="state"/>
+                <field name="is_sla_breached"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong class="o_kanban_record_title">
+                                <field name="name"/>
+                            </strong>
+                            <span t-if="record.is_sla_breached.raw_value" class="badge text-bg-danger">SLA Breached</span>
+                        </div>
+                        <div class="text-muted">
+                            <field name="partner_id"/> - <field name="product_id"/>
+                        </div>
+                        <div class="mt-2 d-flex justify-content-between align-items-center">
+                            <field name="deadline_date" widget="remaining_days"/>
+                            <field name="technician_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_rma_ticket_list" model="ir.ui.view">
+        <field name="name">rma.ticket.list</field>
+        <field name="model">rma.ticket</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_sla_breached" decoration-muted="state in ('delivered', 'cancelled')">
+                <field name="name"/>
+                <field name="warranty_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="technician_id" widget="many2one_avatar_user"/>
+                <field name="deadline_date"/>
+                <field name="is_sla_breached" widget="boolean_toggle" readonly="1"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rma_ticket_form" model="ir.ui.view">
+        <field name="name">rma.ticket.form</field>
+        <field name="model">rma.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_receive" string="Receive Equipment" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start_diagnosis" string="Start Diagnosis" type="object" class="btn-primary" invisible="state != 'received'"/>
+                    <button name="action_start_repair" string="Start Repair" type="object" class="btn-primary" invisible="state != 'diagnosing'"/>
+                    <button name="action_mark_ready" string="Mark Ready" type="object" class="btn-success" invisible="state != 'repairing'"/>
+                    <button name="action_deliver" string="Deliver" type="object" class="btn-primary" invisible="state != 'ready'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('delivered', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,received,diagnosing,repairing,ready,delivered"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="SLA Breached" bg_color="text-bg-danger" invisible="not is_sla_breached"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="warranty_id" readonly="state != 'draft'"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                        </group>
+                        <group>
+                            <field name="sla_policy_id" readonly="state != 'draft'"/>
+                            <field name="technician_id"/>
+                            <field name="deadline_date"/>
+                            <field name="is_sla_breached" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Issue &amp; Diagnosis">
+                            <group>
+                                <field name="reported_issue" placeholder="Describe the failure reported by the customer..."/>
+                                <field name="diagnosis" placeholder="Enter technical findings and repair notes..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rma_ticket_search" model="ir.ui.view">
+        <field name="name">rma.ticket.search</field>
+        <field name="model">rma.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="warranty_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <filter string="My Tickets" name="my_tickets" domain="[('technician_id', '=', uid)]"/>
+                <filter string="SLA Breached" name="sla_breached" domain="[('is_sla_breached', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Technician" name="group_by_tech" context="{'group_by': 'technician_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rma_ticket" model="ir.actions.act_window">
+        <field name="name">RMA Tickets</field>
+        <field name="res_model">rma.ticket</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

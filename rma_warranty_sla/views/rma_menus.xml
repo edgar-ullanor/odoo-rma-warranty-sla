@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_rma_root" name="Warranty &amp; RMA" sequence="50"/>
+
+    <menuitem id="menu_rma_operations" name="Operations" parent="menu_rma_root" sequence="10"/>
+    <menuitem id="menu_rma_tickets" name="RMA Tickets" parent="menu_rma_operations" action="action_rma_ticket" sequence="10"/>
+    <menuitem id="menu_rma_warranties" name="Warranties" parent="menu_rma_operations" action="action_rma_warranty" sequence="20"/>
+
+    <menuitem id="menu_rma_config" name="Configuration" parent="menu_rma_root" sequence="90" groups="rma_warranty_sla.group_rma_manager"/>
+    <menuitem id="menu_rma_sla_policies" name="SLA Policies" parent="menu_rma_config" action="action_rma_sla_policy" sequence="10"/>
+</odoo>
